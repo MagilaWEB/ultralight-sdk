@@ -80,6 +80,14 @@
 #  endif
 #endif
 
+#ifndef UL_LIKELY
+#  if defined(UL_COMPILER_GCC_LIKE)
+#    define UL_LIKELY(x) __builtin_expect(!!(x), 1)
+#  else
+#    define UL_LIKELY(x) (x)
+#  endif
+#endif
+
 #ifndef UL_ALIGN
     #if defined(UL_COMPILER_GCC_LIKE) 
         #define UL_ALIGN(x) __attribute__((aligned(x)))
